@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro SSH</title>
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="vendor/xterm.js"></script>
+<script defer src="vendor/addon-fit.js"></script>
+<script defer src="app.js"></script>
+<script defer src="terminal.js"></script>
+</head>
+<body>
+<nav id="tabs" hidden aria-label="Сеансы">
+  <button id="homeTab" title="Подключения"><span data-icon="grid"></span>Подключения</button>
+  <div id="tabList"></div>
+  <button id="plusTab" title="Новое подключение (Ctrl+N)" aria-label="Новое подключение" data-icon="plus"></button>
+</nav>
+<main id="home">
+<div id="skyline"></div>
+<div class="page">
+<header>
+  <h1>Подключения</h1>
+  <div class="tools">
+    <label id="searchBox" hidden><input type="search" id="search" placeholder="Поиск" aria-label="Поиск подключений" maxlength="128" autocomplete="off"><span data-icon="search"></span></label>
+    <button class="round" id="keys" title="Ключи серверов" aria-label="Ключи серверов" data-icon="key"></button>
+    <button class="round" id="help" title="Справка (F1)" aria-label="Справка" data-icon="help"></button>
+  </div>
+</header>
+<div class="layout">
+<aside>
+  <h2>Действия</h2>
+  <div id="launch">
+    <button id="new" class="tile" title="Новое подключение (Ctrl+N)" data-color="0"><span data-icon="plusCircle"></span><span>Добавить</span></button>
+    <button id="quick" class="tile" title="Подключиться без сохранения (Ctrl+T)" data-color="1"><span data-icon="terminal"></span><span>Быстрый вход</span></button>
+    <button id="import" class="tile" title="Импорт адресов из OpenSSH" data-color="3"><span data-icon="folder"></span><span>Импорт</span></button>
+    <button id="theme" class="tile" title="Выбрать фон" data-color="2"><span data-icon="palette"></span><span>Оформление</span></button>
+  </div>
+</aside>
+<section id="content">
+  <div id="list" hidden></div>
+  <form id="editor" autocomplete="off" hidden>
+    <div class="headline"><h2 id="editorTitle">Новое подключение</h2>
+      <button id="cancel" class="round small" title="Закрыть (Esc)" aria-label="Закрыть" type="button" data-icon="close"></button>
+    </div>
+    <div class="pair savable">
+      <label>Название<input id="name" maxlength="80" placeholder="Как адрес сервера"></label>
+      <label>Группа<input id="group" maxlength="50" list="groups" placeholder="Без группы"><datalist id="groups"></datalist></label>
+    </div>
+    <div class="pair address">
+      <label>Адрес сервера<input id="host" required maxlength="253" placeholder="IP-адрес или имя хоста" spellcheck="false" autocapitalize="off"></label>
+      <label>Порт<input id="port" type="number" value="22" min="1" max="65535" required></label>
+    </div>
+    <div class="authTitle"><h3>Данные входа</h3>
+      <button id="lock" type="button"></button>
+    </div>
+    <div class="pair">
+      <label>Логин<input id="login" required maxlength="128" placeholder="Имя пользователя" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+      <label>Пароль<input id="password" maxlength="4096" type="password" autocomplete="new-password" placeholder="Запросить при входе"></label>
+    </div>
+    <label class="check" id="clearBox" hidden><input id="clear" type="checkbox">Удалить сохранённый пароль и запрашивать при входе</label>
+    <div id="lockHint" class="hint"></div>
+    <div class="colors savable"><span>Цвет плитки</span><div id="swatches"></div></div>
+    <div class="actions">
+      <button type="submit" class="primary" id="save">Сохранить</button>
+      <button type="submit" id="saveOpen" class="secondary savable">Сохранить и подключиться</button>
+      <button type="button" id="delete" class="round small" title="Удалить подключение" aria-label="Удалить подключение" data-icon="trash"></button>
+    </div>
+  </form>
+</section>
+</div>
+</div>
+</main>
+<div id="terminals" hidden></div>
+<dialog id="dialog" aria-labelledby="modalTitle">
+  <form id="modalForm" autocomplete="off">
+    <div class="headline"><h2 id="modalTitle"></h2><button class="round small" id="dismiss" type="button" data-icon="close" title="Закрыть" aria-label="Закрыть"></button></div>
+    <div id="modalBody"></div>
+    <div class="actions"><button id="confirm" class="primary">ОК</button><button id="reject" type="button" class="secondary">Отмена</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

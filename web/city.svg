@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="240" viewBox="0 0 1440 240" preserveAspectRatio="none">
+<defs>
+<pattern id="office" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#bbcfff" opacity=".22"/></pattern>
+<pattern id="glass" width="10" height="7" patternUnits="userSpaceOnUse"><path d="M0 0h8v3H0z" fill="#dbe4ff" opacity=".18"/></pattern>
+<g id="spire"><path d="M-25 0v-85h8v-24h6v-21h7v-8h3v-27h2v27h3v8h7v21h6v24h8V0z"/><path d="M-21-76h40V0h-40z" fill="url(#office)"/><path d="M-10-99h20m-20 6h20m-14-29h8m-8 7h8" stroke="#abd3ff" stroke-width="2" opacity=".4"/></g>
+<g id="node" fill="#accfff"><circle r="8" opacity=".18"/><circle r="3.1"/></g>
+</defs>
+<g stroke="#c4e2ff" stroke-width="1" fill="none" opacity=".25">
+<path d="M-5 219Q220 -110 569 208T1210 187Q1340 44 1450 39"/>
+<path d="M-12 200Q213 -40 520 227M1010 236Q1255 45 1440 182" stroke-dasharray="3 6"/>
+<path d="M-8 142Q175 61 378 235M1112 230Q1377 120 1440 75"/>
+</g>
+<g opacity=".8"><use href="#node" x="195" y="58"/><use href="#node" x="91" y="111"/><use href="#node" x="323" y="57"/><use href="#node" x="1310" y="99"/><use href="#node" x="1390" y="49"/></g>
+<path fill="#aec1fc" opacity=".16" d="M0 119h41v23h16v26h18v-64h32v50h40v-20h17v-19h32v65h29v-55h24v60h32v-14h28v-29h42v40h27v11h50v-22h26v23h51v-7h25v18h96v-28h41v32h32v-16h30v-6h73v27h226v-28h22v-33h47v44h43v-36h25v14h17v-47h34v58h21v-24h70v-44h42v40h27v-36h29v-22h53v70h53v-26h55v100H0z"/>
+<g fill="#0a0c35" opacity=".48">
+<path d="M0 134h37v64h8v-21h35v-18h43v22h22v-58h24v10h15v55h77v-37h20v34h25v-86l44 16v89h26v-41h48v45h19v-8h28v19h61v-14h19v13h134v-14h53v18h91v-17h57v14h61v-29h31v22h81v-15h45v-25h53v17h53v-25h17v-38h34v46h41v-28h28v15h51v-9h41v26h19V94l40-22v56h20v-9h44v129H0z"/>
+<use href="#spire" x="224" y="240"/><use href="#spire" x="1309" y="253"/>
+<path fill="url(#glass)" d="M309 112h39v96h-39zM1375 96h33v134h-33zM1112 176h36v32h-36z"/>
+<path fill="url(#office)" d="M3 141h32v70H3zM145 137h36v60h-36zM381 171h40v47h-40zM1210 135h26v53h-26z"/>
+</g>
+<g fill="#080b2e" opacity=".65">
+<path d="M0 183h51v-45h23v-7h12v8h14v66h23v-23h36v33h42v-11h63v-32h33v43h41v-11h56v17h92v-7h64v16h255v-5h160v-12h57v19h75v-13h56v-19h38v12h69v-18h39v11h70v-33h32v16h25v-37h42v93H0z"/>
+<path fill="url(#glass)" d="M60 148h32v82H60zM1395 165h29v56h-29z"/>
+</g>
+</svg>
