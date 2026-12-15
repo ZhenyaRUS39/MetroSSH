@@ -1,0 +1,15 @@
+.local/
+bin/
+obj/
+dist/
+tests/bin/
+tests/obj/
+web/vendor/
+profiles.dat*
+WebView/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.ppk
