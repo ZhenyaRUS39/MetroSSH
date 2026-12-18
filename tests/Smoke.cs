@@ -29,9 +29,13 @@ internal static class Smoke
             {
                 try
                 {
-                    var web=(WebView2)form.Controls[0];
-                    for(int i=0; i<200 && web.CoreWebView2==null;i++) await Task.Delay(100);
-                    var core=web.CoreWebView2!;
+                    static async Task<CoreWebView2> WaitForWeb(Desktop window)
+                    {
+                        var web=(WebView2)window.Controls[0];
+                        for(int i=0; i<200 && web.CoreWebView2==null;i++) await Task.Delay(100);
+                        return web.CoreWebView2 ?? throw new TimeoutException("WebView2");
+                    }
+                    var core=await WaitForWeb(form);
                     Log("WebView loaded");
                     Task<string> Js(string expression) => core.ExecuteScriptAsync(expression);
                     async Task Wait(string test)
@@ -49,7 +53,17 @@ internal static class Smoke
                     await using(var file=File.Create(".local/window.png"))
                         await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,file);
                     await Js("$('name').value='SSH test';$('host').value='127.0.0.1';$('port').value='"+port+"';$('login').value='тест';$('password').value='тестовый-123';$('save').click()");
-                    await Wait("document.querySelectorAll('.connection').length===1");
+                    const string dashboard = "!$('home').hidden && !$('list').hidden && $('editor').hidden && !$('searchBox').hidden && document.querySelectorAll('.connection').length===1";
+                    await Wait(dashboard);
+                    // Start a new UI with a fresh read of the encrypted file, not the previous in-memory list.
+                    using var reopened = new Desktop(folder, new Vault(folder)){ShowInTaskbar=false,Opacity=0.01};
+                    reopened.Show();
+                    core=await WaitForWeb(reopened);
+                    await Wait(dashboard);
+                    await Js("$('new').click()");
+                    await Wait("!$('editor').hidden && !$('cancel').hidden && !$('host').value");
+                    await Js("$('cancel').click()");
+                    await Wait(dashboard);
                     await Js("document.querySelector('.controls button:last-child').click()");
                     await Wait("$('login').readOnly && $('password').readOnly && !$('password').value && $('login').value==='тест'");
                     await Js("$('name').value='New name';$('saveOpen').click()");
@@ -61,7 +75,9 @@ internal static class Smoke
                     await Wait("sessions.get(active).status==='end'");
                     await Js("removeTab(active);document.querySelector('.connect').click()");
                     await Wait("sessions.get(active)?.status==='ready' && !$('dialog').open");
-                    await Js("removeTab(active)");
+                    await Js("$('plusTab').click()");
+                    await Wait(dashboard);
+                    await Js("removeTab([...sessions.keys()][0])");
                     await Task.Delay(400);
                     Log("PASS");
                     exitCode=0;

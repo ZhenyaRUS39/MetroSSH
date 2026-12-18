@@ -39,7 +39,7 @@ function button(label,css,fn,glyph){
   const b=el('button',css); b.type='button'; b.title=label; b.setAttribute('aria-label',label);
   b.append(glyph?icon(glyph):label); b.onclick=fn; return b;
 }
-let profiles=[], editing=null, mode='list', color=0, locked=false, explicitlyUnlocked=false, active='', toastTimer;
+let profiles=[], editing=null, mode='loading', color=0, locked=false, explicitlyUnlocked=false, active='', toastTimer;
 const sessions=new Map(), editor=$('editor'), search=$('search');
 const colors=['Синий','Бирюзовый','Фиолетовый','Оранжевый','Малиновый','Зелёный','Индиго','Красный'];
 const fields=['name','group','host','port','login','password'];
@@ -97,6 +97,11 @@ function edit(p=null,quick=false){
   $('groups').replaceChildren(...Array.from(new Set(profiles.map(x=>x.group).filter(Boolean)),g=>new Option(g,g)));
   pick(p?.color??0); setLock(!!p); $('home').scrollTop=0;
 }
+function startPage(){
+  search.value='';
+  $('home').scrollTop=0;
+  overview();
+}
 function overview(){
   if(!profiles.length) return edit();
   discard(); mode='list'; $('list').hidden=false; $('searchBox').hidden=false;
@@ -138,7 +143,7 @@ function render(){
 function goNew(quick){
   showTab(''); edit(null,quick); $(quick?'host':'name').focus();
 }
-$('new').onclick=$('plusTab').onclick=()=>goNew(false);
+$('new').onclick=()=>goNew(false);
 $('quick').onclick=()=>goNew(true);
 $('cancel').onclick=overview;
 search.oninput=render;
@@ -183,7 +188,7 @@ $('help').onclick=()=>ask('Metro SSH',[
   para('Вход по логину и паролю. Оставьте пароль пустым, чтобы вводить его при каждом подключении. Замок защищает от случайных правок. Хранилище зашифровано для вашей учётной записи Windows.'),
   para('Ctrl+N — добавить сервер. Ctrl+T — быстрый вход. Ctrl+F — поиск. Ctrl+Tab — переключить вкладку. Ctrl+Shift+W — закрыть сеанс.'),
   para('В терминале используйте Ctrl+Shift+C для копирования и Ctrl+Shift+V для вставки.'),
-  para('Версия 1.0.0  ·  SSH.NET  ·  xterm.js')
+  para('Версия 1.0.1  ·  SSH.NET  ·  xterm.js')
 ],'Понятно',false,null,null);
 $('theme').onclick=async()=>{
   const row=el('div','themes');

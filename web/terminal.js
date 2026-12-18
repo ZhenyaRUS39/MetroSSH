@@ -1,5 +1,5 @@
 'use strict';
-function showTab(sid){
+function showTab(sid,resetHome=false){
   active=sid;
   $('tabs').hidden=sessions.size===0;
   $('home').hidden=!!sid; $('terminals').hidden=!sid;
@@ -12,9 +12,13 @@ function showTab(sid){
       requestAnimationFrame(()=>{if(sessions.get(active)===s){s.fit.fit(); s.term.focus();}});
     }
   }
-  if(!sid) render();
+  if(!sid){
+    if(resetHome) startPage();
+    else render();
+  }
 }
 $('homeTab').onclick=()=>showTab('');
+$('plusTab').onclick=()=>showTab('',true);
 function status(s,value,description){
   s.tab.dataset.status=s.status=value;
   s.label.textContent=description;
@@ -105,8 +109,9 @@ async function received({data:d}){
   if(d.type==='state'){
     profiles=d.state.profiles;
     document.body.dataset.theme=d.state.theme;
-    if(d.saved||d.note) search.value='';
-    if(mode==='list'||d.saved||d.note) overview();
+    if(mode==='loading'||d.saved||d.note) startPage();
+    else render();
+    $('home').inert=false;
     if(d.note)toast(d.note);
     if(d.connect&&get(d.saved)) connect(get(d.saved));
     return;
@@ -133,7 +138,7 @@ async function received({data:d}){
   }
 }
 document.addEventListener('keydown',e=>{
-  if(modal.open) return;
+  if(modal.open||mode==='loading') return;
   const ctrl=e.ctrlKey&&!e.altKey;
   if(ctrl&&e.code==='Tab'){
     const all=['',...sessions.keys()];
